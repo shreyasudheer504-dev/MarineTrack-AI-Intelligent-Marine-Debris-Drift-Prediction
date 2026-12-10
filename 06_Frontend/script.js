@@ -44,6 +44,12 @@ function showPage(pageId) {
             window.marineMap.invalidateSize();
         }, 150);
     }
+
+    if (pageId === "geospatial-page" && window.fleetMap) {
+        setTimeout(() => {
+            window.fleetMap.invalidateSize();
+        }, 150);
+    }
 }
 
 navigationLinks.forEach(link => {
@@ -139,6 +145,31 @@ function drawPrediction(currentLat, currentLon, predictedLat, predictedLon) {
     currentMarker.addTo(predictionLayer);
     predictedMarker.addTo(predictionLayer);
 
+}
+
+// --------------------------------------------------
+
+// --------------------------------------------------
+// FLEET OVERVIEW MAP
+// --------------------------------------------------
+
+let fleetMap = null;
+
+if (window.L && document.getElementById("fleet-map")) {
+    fleetMap = L.map("fleet-map", {
+        zoomControl: true,
+        attributionControl: true
+    }).setView([12.4530, 74.2290], 6);
+
+    window.fleetMap = fleetMap;
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(fleetMap);
 }
 
 // --------------------------------------------------
