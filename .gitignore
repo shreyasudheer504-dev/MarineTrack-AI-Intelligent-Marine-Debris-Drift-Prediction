@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.backup
+
+# Raw scientific datasets
+*.nc
+*.nc4
+
+# Operating system
+.DS_Store
+Thumbs.db

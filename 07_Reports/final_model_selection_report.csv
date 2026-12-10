@@ -1,0 +1,6 @@
+Evaluation,Model,Mean_Error_km,Median_Error_km,Improvement_Percentage
+Independent Test Set,Random Forest,3.071,2.85,45.88
+Independent Test Set,XGBoost,3.332,3.087,41.29
+Grouped 5-Fold CV,Random Forest,3.479,,50.16
+Grouped 5-Fold CV,XGBoost,3.71,,46.85
+Grouped 5-Fold CV,Persistence Baseline,6.98,,0.0

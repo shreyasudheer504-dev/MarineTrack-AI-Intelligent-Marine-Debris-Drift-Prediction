@@ -1,0 +1,16 @@
+Flask
+Flask-Cors
+joblib
+numpy
+pandas
+scikit-learn
+xgboost
+xarray
+zarr
+copernicusmarine
+matplotlib
+requests
+beautifulsoup4
+ipython
+
+netCDF4

@@ -1,0 +1,209 @@
+{
+    "model_comparison": [
+        {
+            "Evaluation": "Independent Test Set",
+            "Model": "Random Forest",
+            "Mean_Error_km": 3.071,
+            "Median_Error_km": 2.85,
+            "Improvement_Percentage": 45.88
+        },
+        {
+            "Evaluation": "Independent Test Set",
+            "Model": "XGBoost",
+            "Mean_Error_km": 3.332,
+            "Median_Error_km": 3.087,
+            "Improvement_Percentage": 41.29
+        },
+        {
+            "Evaluation": "Grouped 5-Fold CV",
+            "Model": "Random Forest",
+            "Mean_Error_km": 3.479,
+            "Median_Error_km": null,
+            "Improvement_Percentage": 50.16
+        },
+        {
+            "Evaluation": "Grouped 5-Fold CV",
+            "Model": "XGBoost",
+            "Mean_Error_km": 3.71,
+            "Median_Error_km": null,
+            "Improvement_Percentage": 46.85
+        },
+        {
+            "Evaluation": "Grouped 5-Fold CV",
+            "Model": "Persistence Baseline",
+            "Mean_Error_km": 6.98,
+            "Median_Error_km": null,
+            "Improvement_Percentage": 0.0
+        }
+    ],
+    "feature_importance": [
+        {
+            "Feature": "past_vn",
+            "Importance": 0.508583219872353
+        },
+        {
+            "Feature": "past_ve",
+            "Importance": 0.2597207549452086
+        },
+        {
+            "Feature": "past_drifter_speed",
+            "Importance": 0.0776491889468622
+        },
+        {
+            "Feature": "vo",
+            "Importance": 0.0307464223124774
+        },
+        {
+            "Feature": "thetao",
+            "Importance": 0.0266256103537595
+        },
+        {
+            "Feature": "so",
+            "Importance": 0.0218928689276642
+        },
+        {
+            "Feature": "latitude",
+            "Importance": 0.0215313893607786
+        },
+        {
+            "Feature": "uo",
+            "Importance": 0.0192427655550786
+        },
+        {
+            "Feature": "ocean_current_speed",
+            "Importance": 0.0171070311741197
+        },
+        {
+            "Feature": "longitude",
+            "Importance": 0.0169007485516978
+        }
+    ],
+    "drifter_performance": [
+        {
+            "ID": 114948,
+            "Observations": 298,
+            "Mean_Error": 3.055,
+            "Median_Error": 2.83,
+            "Maximum_Error": 7.691
+        },
+        {
+            "ID": 135784,
+            "Observations": 176,
+            "Mean_Error": 3.237,
+            "Median_Error": 3.032,
+            "Maximum_Error": 9.247
+        },
+        {
+            "ID": 300234064115640,
+            "Observations": 54,
+            "Mean_Error": 2.268,
+            "Median_Error": 2.08,
+            "Maximum_Error": 4.984
+        },
+        {
+            "ID": 300234064117520,
+            "Observations": 47,
+            "Mean_Error": 3.021,
+            "Median_Error": 2.756,
+            "Maximum_Error": 6.671
+        },
+        {
+            "ID": 3098682,
+            "Observations": 77,
+            "Mean_Error": 3.348,
+            "Median_Error": 3.115,
+            "Maximum_Error": 10.135
+        }
+    ],
+    "baseline_comparison": [
+        {
+            "ID": 114948,
+            "Observations": 298,
+            "RF_Mean_Error": 3.055,
+            "Baseline_Mean_Error": 5.235,
+            "Improvement_Percentage": 41.65
+        },
+        {
+            "ID": 135784,
+            "Observations": 176,
+            "RF_Mean_Error": 3.237,
+            "Baseline_Mean_Error": 4.494,
+            "Improvement_Percentage": 27.964
+        },
+        {
+            "ID": 300234064115640,
+            "Observations": 54,
+            "RF_Mean_Error": 2.268,
+            "Baseline_Mean_Error": 5.216,
+            "Improvement_Percentage": 56.524
+        },
+        {
+            "ID": 300234064117520,
+            "Observations": 47,
+            "RF_Mean_Error": 3.021,
+            "Baseline_Mean_Error": 9.454,
+            "Improvement_Percentage": 68.051
+        },
+        {
+            "ID": 3098682,
+            "Observations": 77,
+            "RF_Mean_Error": 3.348,
+            "Baseline_Mean_Error": 8.091,
+            "Improvement_Percentage": 58.618
+        }
+    ],
+    "grouped_cv": [
+        {
+            "Fold": 1,
+            "Random_Forest_Error_km": 3.291,
+            "XGBoost_Error_km": 3.551
+        },
+        {
+            "Fold": 2,
+            "Random_Forest_Error_km": 4.201,
+            "XGBoost_Error_km": 4.759
+        },
+        {
+            "Fold": 3,
+            "Random_Forest_Error_km": 2.862,
+            "XGBoost_Error_km": 2.989
+        },
+        {
+            "Fold": 4,
+            "Random_Forest_Error_km": 3.294,
+            "XGBoost_Error_km": 3.524
+        },
+        {
+            "Fold": 5,
+            "Random_Forest_Error_km": 3.746,
+            "XGBoost_Error_km": 3.727
+        }
+    ],
+    "ablation": [
+        {
+            "Fold": 1,
+            "Full_Model_Error_km": 3.2906403057038798,
+            "Movement_Only_Error_km": 3.4859850316259724
+        },
+        {
+            "Fold": 2,
+            "Full_Model_Error_km": 4.2005093109824445,
+            "Movement_Only_Error_km": 3.9966389210097297
+        },
+        {
+            "Fold": 3,
+            "Full_Model_Error_km": 2.8621424509641686,
+            "Movement_Only_Error_km": 3.066566098237792
+        },
+        {
+            "Fold": 4,
+            "Full_Model_Error_km": 3.2940325153998447,
+            "Movement_Only_Error_km": 3.5966971992310848
+        },
+        {
+            "Fold": 5,
+            "Full_Model_Error_km": 3.745744121581824,
+            "Movement_Only_Error_km": 3.632511959095097
+        }
+    ]
+}

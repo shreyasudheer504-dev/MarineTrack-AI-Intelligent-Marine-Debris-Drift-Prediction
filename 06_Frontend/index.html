@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MarineTrack AI | Navigation Intelligence</title>
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<div class="brand">
+<div class="brand-logo"></div>
+<span>NAVIGATION COMPANY DASHBOARD</span>
+</div>
+<nav class="main-navigation">
+<a class="nav-link active" data-page="overview" href="#overview"><i>▣</i> Dashboard</a>
+<a class="nav-link" data-page="geospatial-page" href="#geospatial-page"><i>⛴</i> Fleet Overview</a>
+<a class="nav-link" data-page="prediction-page" href="#prediction-page"><i>▦</i> Routes</a>
+<a class="nav-link" data-page="analytics-page" href="#analytics-page"><i>▤</i> Reports</a>
+<a class="nav-link" data-page="validation-page" href="#validation-page"><i>🔔︎</i> Alerts</a>
+<a class="nav-link" data-page="system-page" href="#system-page"><i>⚙</i> Settings</a>
+</nav>
+</header>
+<main class="dashboard">
+<!-- ============ PAGE 1 : DASHBOARD ============ -->
+<section class="app-page active-page" id="overview">
+<div class="dash">
+<!-- LEFT COLUMN -->
+<div class="left-column">
+<article class="panel fleet-status">
+<div class="panel-heading"><h2>Drifter Status</h2></div>
+<div class="status-row"><span>Total Observations</span><strong class="white">1,782</strong></div>
+<div class="status-row"><span>Training Observations</span><strong>1,130</strong></div>
+<div class="status-row"><span>Test Observations</span><strong>652</strong></div>
+<div class="status-row"><span>Test Drifters</span><strong>5</strong></div>
+</article>
+<article class="panel vessel-details">
+<div class="panel-heading"><h2>Drifter Details</h2></div>
+<div class="vessel-content">
+<div class="vessel-image"><div class="sun"></div><div class="sea"></div></div>
+<div class="vessel-info">
+<h3>Ocean Drifter</h3>
+<div><span>Status:</span><strong class="orange">Available</strong></div>
+<div><span>ID:</span><strong>114948</strong></div>
+<div><span>Source:</span><strong>NOAA GDP</strong></div>
+<div><span>Region:</span><strong>Indian Ocean</strong></div>
+<div><span>Unit:</span><strong>Observation</strong></div>
+</div>
+</div>
+<div class="vessel-tabs">
+<span>▤ Details</span><span>◔ Track</span><span>● Status</span>
+</div>
+</article>
+</div>
+<!-- CENTER STACK -->
+<div class="center-stack">
+<div class="row-a">
+<article class="panel map-panel">
+<div class="panel-heading">
+<div class="heading-with-icon"><span class="orange-icon">◉</span><h2>Live Ocean Map</h2></div>
+<div class="map-search"><span>⌕</span><input placeholder="Search drifter..." type="text"/><em>⌄</em></div>
+</div>
+<div class="map-wrap">
+<div class="map-container" id="map"></div>
+<button class="map-badge" id="map-navigator" type="button">✈ Navigator</button>
+<div class="map-footer">
+<span><i class="legend-current"></i> Current Position</span>
+<span><i class="legend-predicted"></i> Predicted Position</span>
+<span><i class="legend-route"></i> Forecast Route</span>
+</div>
+</div>
+</article>
+<div class="right-column">
+<article class="panel statistics-panel">
+<div class="panel-heading"><h2>Statistics</h2><span class="panel-menu">☰</span></div>
+<div class="activity-row"><span class="activity-icon">◆</span><div><strong>Random Forest</strong> - Selected model</div><time>3.07 km</time></div>
+<div class="activity-row"><span class="activity-icon">◆</span><div><strong>XGBoost</strong> - Comparison model</div><time>3.33 km</time></div>
+<div class="activity-row"><span class="activity-icon">◆</span><div><strong>Persistence</strong> - Baseline model</div><time>5.68 km</time></div>
+</article>
+<article class="panel warnings-panel">
+<div class="panel-heading"><h2>Warnings</h2><span class="panel-menu">⚙</span></div>
+<div class="warning-row"><b>Prediction records</b><small>Awaiting input</small></div>
+<div class="warning-row"><b>Data limitations</b><small>Review</small></div>
+<div class="warning-row"><b>Model validation</b><small>5 test drifters</small></div>
+</article>
+<article class="panel mini-strip"><span class="orange-icon">⌕</span><i></i><em>⌄</em></article>
+</div>
+</div>
+<div class="row-b">
+<article class="panel fleet-analytics">
+<div class="panel-heading">
+<div class="heading-with-icon"><span class="orange-icon">▲</span><h2>Model Analytics</h2></div>
+<div class="pill-tabs"><span>Model</span><span>Test</span><span class="on">All Time</span></div>
+</div>
+<div class="analytics-content">
+<div class="analytics-chart"><canvas id="modelComparisonChart"></canvas></div>
+<div class="score-ring"><div class="ring"><strong>3.07</strong><small>KM</small></div><p>Random Forest<br/>mean test error</p></div>
+</div>
+</article>
+<article class="panel weather-panel">
+<div class="panel-heading"><div class="heading-with-icon"><span class="orange-icon">▲</span><h2>Ocean Conditions</h2></div></div>
+<div class="weather-content">
+<div class="weather-left">
+<h4>Sea Conditions</h4>
+<div class="weather-main"><span class="weather-symbol">≋</span><strong id="ocean-temp">--</strong></div>
+<div class="weather-lines">
+<div>U Current: <b id="ocean-uo">--</b></div>
+<div>V Current: <b id="ocean-vo">--</b></div>
+<div>Salinity: <b id="ocean-salinity">--</b></div>
+</div>
+</div>
+<div class="weather-right">
+<div class="alert-item"><span class="alert-tri">▲</span><p>Copernicus<br/>Marine Service</p></div>
+<div class="alert-item"><span class="alert-tri">▲</span><p>Currents, temp<br/>and salinity</p></div>
+<div class="alert-item"><span class="alert-tri">▲</span><p>Updated on<br/>each prediction</p></div>
+</div>
+</div>
+</article>
+<article class="panel activity-panel">
+<div class="panel-heading"><h2>Drifter Performance</h2></div>
+<div class="performance-row"><span>◆ 114948</span><strong>3.055 km</strong></div>
+<div class="performance-row"><span>◆ 135784</span><strong>3.237 km</strong></div>
+<div class="performance-row"><span>◆ 300234064115640</span><strong>2.268 km</strong></div>
+<div class="performance-row"><span>◆ 300234064117520</span><strong>3.021 km</strong></div>
+<div class="performance-row"><span>◆ 3098682</span><strong>3.348 km</strong></div>
+<canvas id="drifterPerformanceChart"></canvas></article>
+</div>
+</div>
+<!-- BOTTOM ROW -->
+<div class="row-c">
+<article class="panel bottom-analytics">
+<div class="panel-heading">
+<h2 class="orange-title">Drifter-wise Mean Prediction Error</h2>
+<div class="pill-tabs"><span>24 hrs</span><span class="on">Test Drifters</span><span>All Time</span></div>
+</div>
+<div class="bottom-content">
+<div class="bottom-chart"><canvas id="errorHistogram"></canvas></div>
+<div class="bottom-stats">
+<div class="big-stat"><span class="orange-icon">◔</span><div><small>Mean Test Error</small><strong>3.07 <em>KM</em></strong></div></div>
+<div class="mini-stat"><span class="orange-icon">⛵</span><span>Best Model</span><b>RF</b></div>
+<div class="mini-stat"><span class="orange-icon">≋</span><span>Baseline</span><b>5.68 km</b></div>
+</div>
+</div>
+</article>
+<article class="panel maintenance-panel">
+<div class="panel-heading">
+<div class="heading-with-icon"><span class="orange-icon">↗</span><h2>Prediction History</h2></div>
+<span class="panel-menu">⋮</span>
+</div>
+<table>
+<thead><tr><th>DRIFTER ID</th><th>OBSERVATION</th><th>STATUS</th></tr></thead>
+<tbody id="prediction-history">
+<tr><td colspan="3">No prediction records yet</td></tr>
+</tbody>
+</table>
+</article>
+</div>
+</div>
+</section>
+<!-- ============ PAGE 2 : FLEET OVERVIEW ============ -->
+<section class="app-page" id="geospatial-page">
+<div class="page-heading"><span>MARINE INTELLIGENCE / SPATIAL</span><h1>Fleet Overview</h1></div>
+<article class="panel">
+<div class="panel-heading"><h2>Geospatial Intelligence</h2></div>
+<p class="muted">Drifter positions and predicted ocean movement. The interactive map is displayed on the Dashboard.</p>
+</article>
+</section>
+<!-- ============ PAGE 3 : ROUTES (PREDICTION) ============ -->
+<section class="app-page" id="prediction-page">
+<div class="page-heading"><span>MARINE INTELLIGENCE / FORECAST</span><h1>Drifter Prediction</h1></div>
+<article class="panel prediction-widget" id="prediction-panel">
+<div class="panel-heading"><h2>Drifter Forecast</h2></div>
+<form id="prediction-form">
+<div class="form-group">
+<label for="drifter-id">DRIFTER ID</label>
+<input id="drifter-id" placeholder="Enter drifter ID" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="observation-time">OBSERVATION TIME (UTC)</label>
+<input id="observation-time" required="" type="datetime-local"/>
+</div>
+<button id="predict-button" type="submit">Generate Prediction →</button>
+<div class="message" id="message"></div>
+</form>
+</article>
+<div class="result-grid">
+<article class="panel result-card"><h3>Current Position</h3>
+<span>Latitude</span><strong id="current-lat">--</strong>
+<span>Longitude</span><strong id="current-lon">--</strong></article>
+<article class="panel result-card"><h3>Predicted Position</h3>
+<span>Latitude</span><strong id="predicted-lat">--</strong>
+<span>Longitude</span><strong id="predicted-lon">--</strong></article>
+</div>
+</section>
+<!-- ============ PAGE 4 : REPORTS ============ -->
+<section class="app-page" id="analytics-page">
+<div class="page-heading"><span>MARINE INTELLIGENCE / REPORTS</span><h1>Model Analytics</h1></div>
+<div class="reports-grid"><article class="panel">
+<div class="panel-heading"><h2>Model Comparison</h2></div>
+<div class="large-chart"><canvas id="reportComparisonChart"></canvas></div>
+</article><div class="panel"><h3>FEATURE IMPORTANCE</h3><canvas id="featureImportanceChart"></canvas></div></div>
+</section>
+<!-- ============ PAGE 5 : ALERTS ============ -->
+<section class="app-page" id="validation-page">
+<div class="page-heading"><span>MARINE INTELLIGENCE / VALIDATION</span><h1>Alerts</h1></div>
+<article class="panel">
+<div class="panel-heading"><h2>Active Warnings</h2></div>
+<div class="warning-row"><b>Prediction records</b><small>Awaiting input</small></div>
+<div class="warning-row"><b>Data limitations</b><small>Review</small></div>
+<div class="warning-row"><b>Model validation</b><small>5 test drifters</small></div>
+</article>
+<div class="panel"><h3>VALIDATION PERFORMANCE</h3><canvas id="validationChart"></canvas></div><div class="panel"><h3>MODEL ABLATION STUDY</h3><canvas id="ablationChart"></canvas></div></section>
+<!-- ============ PAGE 6 : SETTINGS ============ -->
+<section class="app-page" id="system-page">
+<div class="page-heading"><span>MARINE INTELLIGENCE / SYSTEM</span><h1>System Monitoring</h1></div>
+<article class="panel">
+<div class="panel-heading"><h2>System Status</h2></div>
+<div class="system-status-row">Prediction API <strong>Configured</strong></div>
+<div class="system-status-row">Leaflet Map <strong>Configured</strong></div>
+<div class="system-status-row">Prediction Model <strong>Random Forest</strong></div>
+<div class="system-status-row">Data Sources <strong>NOAA GDP · Copernicus Marine</strong></div>
+</article>
+</section>
+</main>
+<footer class="app-footer">
+    MARINETRACK AI · MARINE DEBRIS DRIFT PREDICTION &amp; COASTAL POLLUTION INTELLIGENCE
+</footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

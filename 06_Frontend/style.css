@@ -1,0 +1,732 @@
+
+:root{
+    --bg:#0a0a0b; --line:#29292b; --orange:#f28b1f; --orange-2:#ff9f3a;
+    --text:#e8e8e8; --muted:#8e8e90;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    font-family:'Montserrat',sans-serif; color:var(--text); min-height:100vh;
+    background:radial-gradient(ellipse at 50% -10%,#232324 0%,#0d0d0e 55%,#080809 100%);
+}
+a{text-decoration:none;color:inherit}
+.app-shell{max-width:1500px;margin:0 auto}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+    height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 28px 0 46px;
+    background:linear-gradient(180deg,#1d1d1e,#101011);
+    border-bottom:1px solid #2c2c2e;
+}
+.brand{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:300;letter-spacing:2.2px;color:#e2e2e2}
+.brand-logo{
+    width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff 0%,#9a9a9c 35%,#3a3a3c 70%,#1a1a1b 100%);
+    border:1px solid #666;box-shadow:0 0 8px rgba(255,255,255,.18);
+}
+.main-navigation{display:flex;gap:6px;margin-left:auto;margin-right:20px}
+.nav-link{
+    display:flex;align-items:center;gap:9px;padding:0 20px;height:36px;
+    font-size:12.5px;font-weight:500;color:#cfcfd1;border:1px solid transparent;
+    border-radius:4px;transition:.2s;letter-spacing:.3px;
+}
+.nav-link i{font-style:normal;color:#d9d9db;font-size:13px}
+.nav-link:hover{color:#fff}
+.nav-link.active{
+    background:linear-gradient(180deg,#242425,#19191a);border-color:#3a3a3c;color:#fff;
+    box-shadow:0 2px 0 -0px var(--orange),0 4px 14px rgba(242,139,31,.28);
+}
+
+/* ---------- PANELS ---------- */
+.dashboard{padding:16px 14px 6px}
+.panel{
+    background:linear-gradient(180deg,#1b1b1c 0%,#111112 100%);
+    border:1px solid #28282a;border-radius:6px;padding:14px 16px;min-width:0;min-height:0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.55);
+    overflow:hidden;
+}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.panel-heading h2{font-size:17px;font-weight:400;letter-spacing:.3px;color:#ececec}
+.orange-title{color:var(--orange-2)!important}
+.heading-with-icon{display:flex;align-items:center;gap:10px}
+.orange-icon{color:var(--orange);font-size:15px;text-shadow:0 0 8px rgba(242,139,31,.7)}
+.panel-menu{color:#8c8c8e;font-size:15px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.orange{color:var(--orange)!important}
+
+/* ---------- GRID ---------- */
+.dash{display:grid;grid-template-columns:250fr 932fr;gap:14px}
+.left-column{display:flex;flex-direction:column;gap:14px}
+.fleet-status{flex:226}
+.vessel-details{flex:220}
+.center-stack{display:grid;grid-template-rows:282px 165px;gap:14px;min-width:0}
+.row-a{display:grid;grid-template-columns:592fr 300fr;gap:10px;min-width:0}
+.row-b{display:grid;grid-template-columns:373fr 290fr 213fr;gap:12px;min-width:0}
+.row-c{grid-column:1/-1;display:grid;grid-template-columns:638fr 515fr;gap:12px;min-height:162px}
+.right-column{display:flex;flex-direction:column;gap:8px;min-width:0}
+
+/* ---------- STATUS ---------- */
+.status-row{
+    position:relative;display:flex;justify-content:space-between;align-items:center;
+    background:linear-gradient(180deg,#1f1f20,#171718);border:1px solid #29292b;
+    padding:9px 14px;margin-bottom:8px;border-radius:3px;font-size:13.5px;color:#dcdcdc;
+}
+.status-row::after{
+    content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:2px;
+    background:linear-gradient(90deg,transparent,var(--orange),transparent);
+    filter:blur(.4px);opacity:.9;
+}
+.status-row strong{font-size:22px;font-weight:400;color:var(--orange-2)}
+.status-row strong.white{color:#f2f2f2}
+
+/* ---------- VESSEL / DRIFTER DETAILS ---------- */
+.vessel-content{display:flex;gap:0;height:calc(100% - 78px)}
+.vessel-image{
+    position:relative;flex:0 0 46%;overflow:hidden;margin-left:-16px;
+    background:linear-gradient(180deg,#5a3320 0%,#c4682a 38%,#e79a4e 52%,#2c1a12 53%,#150c08 100%);
+}
+.vessel-image .sun{position:absolute;left:34%;top:30%;width:50px;height:50px;border-radius:50%;
+    background:radial-gradient(circle,#ffe2b0,#f5a14a 60%,transparent 70%);filter:blur(1px)}
+.vessel-image .sea{position:absolute;inset:52% 0 0 0;
+    background:repeating-linear-gradient(180deg,rgba(255,170,80,.25) 0 2px,transparent 2px 7px)}
+.vessel-info{flex:1;padding-left:14px}
+.vessel-info h3{font-size:19px;font-weight:400;margin-bottom:8px}
+.vessel-info div{display:flex;gap:8px;font-size:10.5px;margin-bottom:5px;color:#999}
+.vessel-info strong{font-weight:500;color:#e6e6e6}
+.vessel-tabs{
+    display:flex;margin:6px -16px -14px;border-top:1px solid #29292b;
+    background:#151516;
+}
+.vessel-tabs span{flex:1;text-align:center;font-size:11px;padding:9px 0;color:#cfcfcf;border-right:1px solid #29292b}
+.vessel-tabs span:last-child{border:0}
+
+/* ---------- MAP ---------- */
+.map-panel{padding:12px 14px;display:flex;flex-direction:column}
+.map-search{
+    display:flex;align-items:center;gap:8px;width:170px;padding:7px 10px;
+    background:#19191a;border:1px solid #2f2f31;border-radius:4px;color:#a8a8aa;font-size:12px;
+}
+.map-search input{flex:1;background:none;border:0;outline:0;color:#ddd;font:inherit;width:60px}
+.map-search em{font-style:normal}
+.map-wrap{position:relative;flex:1;border-radius:3px;overflow:hidden;border:1px solid #232325}
+.map-container{width:100%;height:100%;min-height:200px;background:#0c0c0d}
+.map-container .leaflet-tile-pane{
+    filter:sepia(1) saturate(3.2) hue-rotate(-18deg) brightness(.85) contrast(1.1);
+}
+.leaflet-container{background:#0b0b0c;font-family:'Montserrat',sans-serif}
+.map-badge{
+    position:absolute;z-index:500;left:50%;top:56%;transform:translateX(-50%);
+    padding:7px 16px;background:rgba(20,20,21,.92);border:1px solid #444;border-radius:4px;
+    font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.6);pointer-events:none;
+}
+.map-footer{
+    position:absolute;z-index:500;left:10px;bottom:8px;display:flex;gap:14px;
+    font-size:10px;color:#ddd;background:rgba(10,10,11,.7);padding:4px 8px;border-radius:3px;
+}
+.map-footer i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend-current{background:var(--orange);box-shadow:0 0 6px var(--orange)}
+.legend-predicted{background:#ffd37a}
+.legend-route{background:none!important;border-top:2px dashed var(--orange);border-radius:0!important;height:0!important;width:14px!important}
+.glow-marker{background:var(--orange);border:2px solid #ffd9a8;border-radius:50%;box-shadow:0 0 12px 3px rgba(242,139,31,.8)}
+
+/* ---------- STATISTICS / WARNINGS ---------- */
+.statistics-panel,.warnings-panel{padding:10px 14px}
+.statistics-panel{flex:1.15}.warnings-panel{flex:1}
+.statistics-panel .panel-heading,.warnings-panel .panel-heading{margin-bottom:6px}
+.activity-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #232325;font-size:11px;color:#bdbdbf}
+.activity-row strong{color:#f0f0f0;font-weight:500}
+.activity-row div{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-row time{font-size:10px;color:#8e8e90}
+.activity-icon{color:var(--orange);font-size:11px}
+.warning-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #232325;font-size:11px}
+.warning-row b{font-weight:500;color:var(--orange-2)}
+.warning-row small{color:#8e8e90;font-size:10px}
+.mini-strip{display:flex;align-items:center;gap:10px;padding:8px 14px;height:34px;flex:0 0 auto}
+.mini-strip i{flex:1;height:3px;background:#2c2c2e;border-radius:2px}
+.mini-strip em{font-style:normal;color:#888}
+
+/* ---------- ROW B ---------- */
+.pill-tabs{display:flex;gap:4px}
+.pill-tabs span{font-size:9.5px;padding:3px 8px;border:1px solid #2f2f31;border-radius:3px;color:#9a9a9c;background:#171718}
+.pill-tabs span.on{background:#27272a;color:#eee}
+.fleet-analytics .panel-heading{margin-bottom:4px}
+.analytics-content{display:flex;gap:6px;height:calc(100% - 34px)}
+.analytics-chart{flex:1;min-width:0;position:relative}
+.score-ring{width:115px;text-align:center;font-size:9.5px;color:#aaa}
+.ring{
+    width:92px;height:92px;margin:2px auto 4px;border-radius:50%;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:conic-gradient(from 215deg,var(--orange) 0 70%,#2a2a2c 70% 75%,transparent 75%);
+    box-shadow:0 0 18px rgba(242,139,31,.45);
+}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#131314}
+.ring strong,.ring small{position:relative;z-index:1}
+.ring strong{font-size:25px;font-weight:400;color:#fff}
+.ring small{font-size:9px;color:#bbb;letter-spacing:1px}
+
+.weather-content{display:flex;gap:8px;height:calc(100% - 34px)}
+.weather-left{flex:1;min-width:0}
+.weather-left h4{font-size:12px;font-weight:500;color:#e5e5e5;margin-bottom:4px}
+.weather-main{display:flex;align-items:center;gap:10px}
+.weather-symbol{font-size:36px;color:var(--orange);text-shadow:0 0 14px rgba(242,139,31,.6)}
+.weather-main strong{font-size:28px;font-weight:400}
+.weather-lines{margin-top:4px;font-size:10px;color:#999;line-height:1.7}
+.weather-lines b{color:#ddd;font-weight:500}
+.weather-right{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.alert-item{display:flex;align-items:center;gap:9px;padding:4px 8px;background:#18181a;border:1px solid #29292b;border-radius:3px;flex:1}
+.alert-tri{color:var(--orange);font-size:17px;text-shadow:0 0 8px rgba(242,139,31,.6)}
+.alert-item p{font-size:9.5px;line-height:1.35;color:#e4e4e4;font-weight:500}
+
+.activity-panel{padding:10px 12px}
+.activity-panel .panel-heading{margin-bottom:6px}
+.activity-panel .panel-heading h2{font-size:13px}
+.performance-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid #232325;font-size:10px;color:#cfcfd1}
+.performance-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.performance-row strong{font-weight:500;color:var(--orange-2);font-size:10px}
+
+/* ---------- ROW C ---------- */
+.bottom-content{display:flex;gap:16px;height:calc(100% - 40px)}
+.bottom-chart{flex:1;min-width:0;position:relative}
+.bottom-stats{width:190px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.big-stat{display:flex;gap:10px;align-items:center}
+.big-stat .orange-icon{font-size:26px}
+.big-stat small{display:block;font-size:9px;color:#999}
+.big-stat strong{font-size:26px;font-weight:400}
+.big-stat em{font-style:normal;font-size:12px;color:#bbb}
+.mini-stat{display:flex;align-items:center;gap:8px;font-size:11px;color:#ccc;border-top:1px solid #232325;padding-top:7px}
+.mini-stat b{margin-left:auto;color:var(--orange-2);font-weight:500}
+
+.maintenance-panel table{width:100%;border-collapse:collapse;font-size:11px}
+.maintenance-panel th{
+    text-align:left;font-size:9px;letter-spacing:1.4px;color:#8c8c8e;font-weight:500;
+    padding:6px 6px;border-bottom:1px solid #2a2a2c;
+}
+.maintenance-panel td{padding:9px 6px;border-bottom:1px solid #202022;color:#d2d2d4}
+.maintenance-panel td:first-child{color:var(--orange-2)}
+
+/* ---------- OTHER PAGES ---------- */
+.app-page{display:none}
+.active-page{display:block}
+.page-heading{margin-bottom:16px}
+.page-heading span{font-size:10px;letter-spacing:2.2px;color:var(--orange)}
+.page-heading h1{font-size:28px;font-weight:300;margin-top:4px}
+.prediction-widget{max-width:560px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:10px;letter-spacing:1.6px;color:#9a9a9c;margin-bottom:7px}
+.form-group input{
+    width:100%;padding:11px 12px;background:#161617;border:1px solid #2d2d2f;border-radius:4px;
+    color:#eee;font:inherit;font-size:13px;outline:0;color-scheme:dark;
+}
+.form-group input:focus{border-color:var(--orange);box-shadow:0 0 0 2px rgba(242,139,31,.18)}
+#predict-button{
+    width:100%;padding:12px;border:0;border-radius:4px;cursor:pointer;font:inherit;font-weight:600;
+    font-size:13px;letter-spacing:.4px;color:#1a1005;
+    background:linear-gradient(180deg,#ffa940,#e8800f);box-shadow:0 4px 16px rgba(242,139,31,.35);
+}
+#predict-button:disabled{opacity:.6;cursor:wait}
+.message{margin-top:12px;font-size:12px;min-height:16px;color:#bbb}
+.message.error{color:#ff7b6b}.message.success{color:#8be28b}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px;max-width:560px}
+.result-card h3{font-size:14px;font-weight:500;color:var(--orange-2);margin-bottom:10px}
+.result-card span{display:block;font-size:10px;letter-spacing:1.4px;color:#8e8e90;margin-top:8px}
+.result-card strong{font-size:20px;font-weight:400}
+.large-chart{height:380px;position:relative}
+.system-status-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #232325;font-size:13px}
+.system-status-row strong{color:var(--orange-2);font-weight:500}
+.app-footer{text-align:center;padding:14px;font-size:9.5px;letter-spacing:2px;color:#6d6d70}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+    .dash,.row-a,.row-b,.row-c{grid-template-columns:1fr}
+    .center-stack{grid-template-rows:auto}
+    .map-panel{height:360px}
+    .row-b .panel,.row-c .panel{min-height:200px}
+    .topbar{flex-direction:column;height:auto;padding:10px;gap:8px}
+    .main-navigation{flex-wrap:wrap;justify-content:center;margin:0}
+}
+
+
+
+/* ===== NAVIGATION ALIGNMENT FIX ===== */
+
+.topbar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    min-height: 52px;
+    height: auto !important;
+    padding: 8px 16px !important;
+}
+
+.brand {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    gap: 9px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.main-navigation {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.main-navigation::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-link {
+    flex: 0 0 auto;
+    white-space: nowrap !important;
+    height: 36px;
+    padding: 0 11px !important;
+    font-size: 11px !important;
+}
+
+@media (max-width: 1100px) {
+    .topbar {
+        flex-direction: row !important;
+    }
+
+    .brand {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .nav-link {
+        padding: 0 8px !important;
+        font-size: 10px !important;
+    }
+}
+
+
+
+
+/* ===== MARINETRACK RESPONSIVE DASHBOARD FIX ===== */
+
+/* Tablet and compact desktop */
+@media (min-width: 761px) and (max-width: 1100px) {
+
+    .dashboard {
+        padding: 12px 10px;
+    }
+
+    .dash {
+        display: grid !important;
+        grid-template-columns: 215px minmax(0, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .left-column {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .center-stack {
+        display: grid !important;
+        grid-template-rows: 280px auto !important;
+        gap: 10px !important;
+        min-width: 0;
+    }
+
+    .row-a {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.7fr) minmax(155px, 1fr) !important;
+        gap: 8px !important;
+        min-width: 0;
+    }
+
+    .row-b {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .row-b .activity-panel {
+        grid-column: 1 / -1;
+    }
+
+    .row-c {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) !important;
+        gap: 10px !important;
+        grid-column: 1 / -1;
+    }
+
+    .map-panel {
+        height: 280px !important;
+        min-width: 0;
+    }
+
+    .map-wrap {
+        min-height: 0;
+        flex: 1;
+    }
+
+    .map-container {
+        height: 100% !important;
+        min-height: 200px;
+    }
+
+    .right-column {
+        min-width: 0;
+    }
+
+    .topbar {
+        flex-wrap: nowrap !important;
+    }
+
+    .main-navigation {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 760px) {
+
+    .dash {
+        grid-template-columns: 1fr !important;
+    }
+
+    .row-a,
+    .row-b,
+    .row-c {
+        grid-template-columns: 1fr !important;
+    }
+
+    .center-stack {
+        grid-template-rows: auto !important;
+    }
+
+    .map-panel {
+        height: 340px !important;
+    }
+
+    .topbar {
+        flex-wrap: wrap !important;
+    }
+
+    .main-navigation {
+        justify-content: flex-start !important;
+        overflow-x: auto;
+    }
+}
+
+
+
+
+/* Functional map navigator */
+.map-badge {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    color: #eeeeee;
+    font-family: inherit;
+    border: 1px solid #51402d;
+}
+
+.map-badge:hover {
+    border-color: #f28b1f;
+    box-shadow: 0 0 12px rgba(242,139,31,0.35);
+}
+
+.map-badge:active {
+    transform: translateX(-50%) scale(0.97);
+}
+
+
+
+/* STEP 21A - CHART SIZE FIX */
+
+.panel:has(canvas) {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 340px;
+    max-height: 340px;
+    overflow: hidden;
+}
+
+.panel canvas {
+    display: block;
+    width: 100% !important;
+    height: 270px !important;
+    max-height: 270px !important;
+}
+
+#featureImportanceChart {
+    height: 290px !important;
+    max-height: 290px !important;
+}
+
+#drifterPerformanceChart,
+#validationChart,
+#ablationChart,
+#modelComparisonChart,
+#errorHistogram,
+#reportComparisonChart {
+    height: 270px !important;
+    max-height: 270px !important;
+}
+
+
+
+/* STEP 21F - COMPACT CHARTS */
+
+/* General chart panels */
+.panel:has(canvas) {
+    height: 270px;
+    max-height: 270px;
+    min-height: 0;
+}
+
+/* General chart canvas */
+.panel canvas {
+    width: 100% !important;
+    height: 190px !important;
+    max-height: 190px !important;
+}
+
+/* Drifter performance in the narrow right column */
+.activity-panel:has(#drifterPerformanceChart) {
+    height: 300px !important;
+    max-height: 300px !important;
+}
+
+#drifterPerformanceChart {
+    height: 145px !important;
+    max-height: 145px !important;
+}
+
+/* Feature importance */
+#featureImportanceChart {
+    height: 200px !important;
+    max-height: 200px !important;
+}
+
+/* Validation and ablation */
+#validationChart,
+#ablationChart {
+    height: 190px !important;
+    max-height: 190px !important;
+}
+
+
+
+/* STEP 21I - REPORTS GRID */
+
+#analytics-page .reports-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    align-items: stretch;
+    margin-top: 16px;
+}
+
+#analytics-page .reports-grid > .panel {
+    width: 100%;
+    min-width: 0;
+    height: 390px;
+    max-height: 390px;
+    margin: 0;
+    overflow: hidden;
+}
+
+#analytics-page .reports-grid .large-chart {
+    height: 300px !important;
+    max-height: 300px !important;
+}
+
+#analytics-page .reports-grid canvas {
+    width: 100% !important;
+    height: 290px !important;
+    max-height: 290px !important;
+}
+
+@media (max-width: 900px) {
+    #analytics-page .reports-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+/* ==========================================
+   MARINETRACK AI — DASHBOARD OVERLAP FIX
+   Step 25B
+========================================== */
+
+/* Allow the dashboard grid to calculate natural row heights */
+#overview .dashboard {
+    width: 100%;
+    min-width: 0;
+}
+
+#overview .dash {
+    display: grid !important;
+    grid-template-columns: minmax(250px, 0.27fr) minmax(0, 1fr) !important;
+    grid-auto-rows: auto;
+    align-items: stretch;
+    gap: 14px !important;
+}
+
+/* Center section: map row followed by analytics row */
+#overview .center-stack {
+    display: grid !important;
+    grid-template-rows: 360px auto !important;
+    align-content: start;
+    gap: 14px !important;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Map and statistics row */
+#overview .row-a {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.8fr) minmax(250px, 0.9fr) !important;
+    min-width: 0;
+    min-height: 360px;
+    height: 360px;
+    gap: 12px !important;
+}
+
+/* Model analytics, ocean conditions and performance row */
+#overview .row-b {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(210px, 0.8fr) !important;
+    min-width: 0;
+    min-height: 290px;
+    height: auto;
+    gap: 12px !important;
+    align-items: stretch;
+}
+
+/* Bottom prediction error and history row */
+#overview .row-c {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) !important;
+    min-width: 0;
+    min-height: 300px;
+    height: auto;
+    gap: 12px !important;
+    align-items: stretch;
+}
+
+/* Prevent chart panels from forcing their parent grid rows to overflow */
+#overview .panel:has(canvas) {
+    position: relative;
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Map must stay inside its own panel */
+#overview .map-panel {
+    height: 100%;
+    min-height: 0;
+}
+
+#overview .map-wrap {
+    min-height: 0;
+    flex: 1;
+}
+
+#overview .map-container {
+    height: 100% !important;
+    min-height: 0;
+}
+
+/* Chart dimensions */
+#overview .fleet-analytics canvas,
+#overview .bottom-analytics canvas {
+    display: block;
+    width: 100% !important;
+    height: 190px !important;
+    max-height: 190px !important;
+}
+
+#overview .activity-panel {
+    height: 100% !important;
+    min-height: 290px;
+    max-height: none !important;
+}
+
+#overview #drifterPerformanceChart {
+    width: 100% !important;
+    height: 145px !important;
+    max-height: 145px !important;
+}
+
+/* Keep every grid child inside its own column */
+#overview .dash > *,
+#overview .center-stack > *,
+#overview .row-a > *,
+#overview .row-b > *,
+#overview .row-c > * {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Tablet and mobile layout */
+@media (max-width: 1100px) {
+    #overview .dash {
+        grid-template-columns: 1fr !important;
+    }
+
+    #overview .center-stack {
+        grid-template-rows: auto auto !important;
+    }
+
+    #overview .row-a {
+        grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr) !important;
+        height: 340px;
+        min-height: 340px;
+    }
+
+    #overview .row-b {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #overview .row-b .activity-panel {
+        grid-column: 1 / -1;
+    }
+
+    #overview .row-c {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 650px) {
+    #overview .row-a,
+    #overview .row-b,
+    #overview .row-c {
+        grid-template-columns: 1fr !important;
+        height: auto;
+        min-height: 0;
+    }
+
+    #overview .map-panel {
+        height: 340px;
+    }
+}
+
+/* End Step 25B */

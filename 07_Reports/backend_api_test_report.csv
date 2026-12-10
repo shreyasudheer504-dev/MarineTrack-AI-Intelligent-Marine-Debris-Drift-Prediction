@@ -1,0 +1,7 @@
+Test_Name,Result,HTTP_Status
+Flask Application,Passed,200
+Model Loading,Passed,200
+Health Check API,Passed,200
+Prediction API,Passed,200
+Missing Feature Validation,Passed,400
+Invalid Numerical Input,Passed,400

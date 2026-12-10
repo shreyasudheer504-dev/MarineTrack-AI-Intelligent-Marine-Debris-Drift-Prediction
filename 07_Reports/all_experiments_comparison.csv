@@ -1,0 +1,4 @@
+Experiment,Algorithm,Prediction Method,Training Samples,Testing Samples,Input Features,Mean Error (km),Median Error (km),Maximum Error (km),Baseline Error (km),Improvement (%)
+Experiment 1,Random Forest,Absolute Coordinates,91,23,10,69.988,55.742,148.745,6.545,-969.335370511841
+Experiment 2,Random Forest,Displacement Regression,91,23,10,5.098,4.909,10.27,6.545,22.10847975553858
+Experiment 3,XGBoost,Displacement Regression,91,23,10,4.875026,4.836595,9.900508,6.544708,25.51194033408366

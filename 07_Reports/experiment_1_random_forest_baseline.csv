@@ -1,0 +1,10 @@
+Metric,Value
+Algorithm,Random Forest Regressor
+Training Samples,91
+Testing Samples,23
+Input Features,10
+Prediction Interval,6 hours
+Mean Position Error (km),69.988
+Median Position Error (km),55.742
+Maximum Position Error (km),148.745
+Persistence Baseline Error (km),6.545
