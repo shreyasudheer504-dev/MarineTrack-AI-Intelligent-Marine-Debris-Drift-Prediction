@@ -449,7 +449,24 @@ if (predictionForm) {
                 })
             });
 
-            const data = await response.json();
+            const responseText = await response.text();
+            let data = {};
+
+            try {
+                data = responseText ? JSON.parse(responseText) : {};
+            } catch (parseError) {
+                throw new Error(
+                    "Backend returned a non-JSON response. HTTP " +
+                    response.status + ". Check the backend server."
+                );
+            }
+
+            if (!responseText.trim()) {
+                throw new Error(
+                    "Backend returned an empty response. HTTP " +
+                    response.status + ". Check the backend server."
+                );
+            }
 
             if (!response.ok || data.status !== "success") {
                 throw new Error(
