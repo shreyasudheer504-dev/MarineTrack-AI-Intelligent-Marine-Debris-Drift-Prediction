@@ -1,0 +1,2 @@
+# MarineTrack-AI-Intelligent-Marine-Debris-Drift-Prediction
+An AI-powered marine intelligence system that combines NOAA drifter trajectories, Copernicus Marine ocean data, and machine learning to predict six-hour-ahead ocean drift patterns. Features Random Forest and XGBoost models, ocean condition analysis, Flask REST APIs, and an interactive geospatial dashboard for coastal pollution intelligence.
