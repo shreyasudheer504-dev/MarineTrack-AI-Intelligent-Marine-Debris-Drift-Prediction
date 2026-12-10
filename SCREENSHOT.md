@@ -3,7 +3,7 @@
 
 ### 1. MAIN DASHBOARD – REAL-TIME MARINE MONITORING
 
-![Main Dashboard](a1.jpeg)
+![a](screenshots/a1.jpeg)
 
 The Main Dashboard serves as the central monitoring interface of the MarineTrack AI system. It provides an integrated overview of marine drifter observations, ocean movement, prediction performance, and important system information. The dashboard is designed to present multiple categories of information in a structured and visually accessible format, allowing users to understand the current state of the marine monitoring system without navigating through individual modules.
 
@@ -16,6 +16,8 @@ The dashboard also includes navigation options for Fleet Overview, Routes, Repor
 Overall, this screen acts as the main control center of MarineTrack AI by combining geographical visualization, dataset statistics, model performance information, and system alerts into a single interface.
 
 ### 2. DASHBOARD – MODEL ANALYTICS AND PREDICTION HISTORY
+
+![a](screenshots/a2.jpeg)
 
 This screenshot presents the lower analytical section of the Main Dashboard, which focuses on model performance, ocean conditions, individual drifter information, and prediction history. It provides a more detailed understanding of how the prediction system performs and how marine movement information is represented.
 
@@ -33,6 +35,8 @@ This section provides analytical support for the monitoring system by combining 
 
 ### 3. FLEET OVERVIEW – GEOSPATIAL INTELLIGENCE
 
+![a](screenshots/a3.jpeg)
+
 The Fleet Overview module provides a dedicated geographical visualization interface for examining the spatial distribution of marine drifters and understanding their geographical context. It is designed as a separate map-based page rather than displaying the geographical visualization exclusively within the Main Dashboard.
 
 The interface contains a Geospatial Intelligence panel with an interactive Leaflet map integrated using OpenStreetMap as its geographical tile provider. The map provides geographical information about the Indian Ocean region, including surrounding coastal areas, islands, and oceanic locations. Users can interact with the map using the zoom controls to examine geographical regions at different levels of detail.
@@ -44,6 +48,8 @@ The Fleet Overview page is intended to serve as the geographical workspace for m
 This module improves the geographical organization of the system by providing a dedicated space for marine spatial analysis and visualization.
 
 ### 4. DRIFTER PREDICTION – MARINE MOVEMENT FORECASTING
+
+![a](screenshots/a4.jpeg)
 
 The Drifter Prediction module is one of the primary functional components of MarineTrack AI. It allows users to generate predictions of future marine drifter positions using historical movement observations and oceanographic information.
 
@@ -63,6 +69,8 @@ This module demonstrates the integration of historical marine observations, ocea
 
 ### 5. REPORTS – MODEL ANALYTICS AND FEATURE IMPORTANCE
 
+![a](screenshots/a5.jpeg)
+
 The Reports module provides a dedicated analytical interface for examining machine learning model performance and understanding the contribution of different input features to marine drifter movement prediction.
 
 The Model Comparison section presents a graphical comparison of different prediction approaches. It includes Random Forest, XGBoost, and Persistence Baseline results, with mean prediction error measured in kilometers. The graphical representation allows users to compare the performance of the selected machine learning model against alternative approaches and a baseline method.
@@ -75,6 +83,8 @@ The Reports module supports model interpretation and performance evaluation by p
 
 ### 6. ALERTS – MODEL VALIDATION AND PERFORMANCE MONITORING
 
+![a](screenshots/a6.jpeg)
+
 The Alerts module provides a centralized interface for reviewing important warnings, model validation information, and experimental performance results. Its purpose is to make potential data limitations and model evaluation information visible to users.
 
 The Active Warnings section displays three categories: Prediction Records, Data Limitations, and Model Validation. These entries communicate the current status of prediction records, identify data-related limitations that may require attention, and indicate the validation information associated with the prediction system.
@@ -86,6 +96,8 @@ The Model Ablation Study section compares the performance of the Full Model agai
 The Alerts module therefore supports model evaluation by combining warning information, cross-validation results, and ablation analysis. These visualizations provide a clearer understanding of the model's behavior and the importance of different feature groups.
 
 ### 7. SETTINGS – SYSTEM MONITORING
+
+![a](screenshots/a7.jpeg)
 
 The Settings module provides a system-level monitoring interface for checking the configuration status of important MarineTrack AI components. Unlike the prediction and analytical modules, this page focuses on displaying the availability and configuration of the major system services.
 
