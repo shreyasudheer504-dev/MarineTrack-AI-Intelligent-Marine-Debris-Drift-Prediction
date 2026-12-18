@@ -696,7 +696,9 @@ APJ Abdul Kalam Technological University
 
 MES College of Engineering
 
-GitHub: https://github.com/shreyasudheer504-dev
+- LinkedIn: https://www.linkedin.com/in/shreya-sudheer-7641b9345/
+- GitHub: https://github.com/shreyasudheer504-dev
+
 
 ---
 
